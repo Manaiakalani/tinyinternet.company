@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="logo/mark-desktop.svg" alt="tinyinternet.company logo" width="96" />
+  <img src="favicon.svg" alt="tinyinternet.company logo" width="96" />
   <h1>tinyinternet.company: one-page asset pack</h1>
   <p><strong>Build-ready split of the current twilight cabin design.</strong></p>
   <img src="docs/screenshot.png" alt="tiny internet company, the twilight cabin homepage" width="800" />
