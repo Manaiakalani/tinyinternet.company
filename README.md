@@ -1,10 +1,11 @@
-# tinyinternet.company: one-page asset pack
-
-Build-ready split of the current twilight cabin design.
+<div align="center">
+  <img src="logo/mark-desktop.svg" alt="tinyinternet.company logo" width="96" />
+  <h1>tinyinternet.company: one-page asset pack</h1>
+  <p><strong>Build-ready split of the current twilight cabin design.</strong></p>
+  <img src="docs/screenshot.png" alt="tiny internet company, the twilight cabin homepage" width="800" />
+</div>
 
 Open `index.html`. That is the homepage.
-
-![tiny internet company, the twilight cabin homepage](docs/screenshot.png)
 
 ## Assets
 - `background/hero-desktop-2560.webp`: scene the starter paints on wide viewports, 2560×1440.
