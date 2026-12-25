@@ -2,12 +2,53 @@
   <img src="favicon.svg" alt="tinyinternet.company logo" width="96" />
   <h1>tinyinternet.company: one-page asset pack</h1>
   <p><strong>Build-ready split of the current twilight cabin design.</strong></p>
+  <p>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0c1731" alt="License: MIT" /></a>
+    <img src="https://img.shields.io/badge/stack-HTML%20%2B%20CSS%20%2B%20vanilla%20JS-3f8f7a" alt="Static HTML, CSS, and vanilla JavaScript" />
+  </p>
+  <p>
+    <a href="#quick-start">Quick start</a> &middot;
+    <a href="#features">Features</a> &middot;
+    <a href="#assets">Assets</a> &middot;
+    <a href="#build-and-deploy">Build and deploy</a> &middot;
+    <a href="#checks">Checks</a> &middot;
+    <a href="#license">License</a>
+  </p>
   <img src="docs/screenshot.png" alt="tiny internet company, the twilight cabin homepage" width="800" />
 </div>
 
+A single-page homepage for tiny internet company: a painted twilight cabin scene with an emblem, centered wordmark and tagline, an email contact pill, and a values sign whose four lines are real HTML text. The scene is split into reusable source assets so it can be repainted or repositioned without flattening the whole page into one image.
+
 Open `index.html`. That is the homepage.
 
+## Features
+
+- **Responsive scene**: desktop and mobile background paintings swap at a 720px/721px seam, with matching `<link rel="preload">` hints for the active image.
+- **Live HTML text over artwork**: the wordmark, tagline, contact pill, and four values lines are HTML; the emblem, background, and values frame are separate painted/vector layers.
+- **Self-hosted fonts**: Besley (display) and Albert Sans (sans) WOFF2 subsets with `font-display: swap` and an OFL license file.
+- **Subtle parallax**: `parallax.js` moves the emblem with the mouse on fine-pointer devices and disables itself for `prefers-reduced-motion`.
+- **Accessible markup**: semantic `main`/`section` landmarks, a visually hidden values heading, a labelled home link, and an `aria-hidden` decorative contact icon.
+- **Deferred analytics**: the Rybbit script loads with `defer`, so the cabin paints first.
+- **Explicit deploy allowlist**: `scripts/build.py` copies only runtime files to `dist/` and fails if an HTML/CSS local reference is missing.
+
+## Quick start
+
+Open `index.html` directly in a browser, or serve the folder:
+
+```bash
+python3 -m http.server 8000
+# then open http://localhost:8000/
+```
+
+No install or build step is required to view the page. To regenerate the deployable folder:
+
+```bash
+python3 scripts/build.py
+# writes dist/ (ignored by git)
+```
+
 ## Assets
+
 - `background/hero-desktop-2560.webp`: scene the starter paints on wide viewports, 2560×1440.
 - `background/hero-desktop-3840x2160.webp`: wider master of that scene, 3840×2160.
 - `background/hero-desktop-4k.png`: same scene as a PNG master, no UI or text.
@@ -30,11 +71,13 @@ Open `index.html`. That is the homepage.
 - `apple-touch-icon.png`: the emblem on `#0c1731`, for Safari bookmarks and the home screen.
 
 ## Recommended implementation
+
 Use the scene as the only full-bleed raster background. Keep the emblem, wordmark, contact pill, and values sign as independent parts so they can reposition on a narrow viewport.
 
 The homepage sets the wordmark, the contact pill, and the four values lines in HTML. The values frame stays a painting behind those lines. `ui/build_values_frame.py` clears the painted lettering and writes `values-lines.css`, which is where each line sits on the frame. Standalone SVG exports remain for reference.
 
 ## Layer order
+
 1. Background scene
 2. Emblem upper-left
 3. Wordmark upper-center
@@ -42,9 +85,34 @@ The homepage sets the wordmark, the contact pill, and the four values lines in H
 5. Values sign lower-left, in the flowers and off the path
 
 ## Logo note
+
 The transparent PNG is the painterly image-model reference. The SVG is a clean web-safe vector recreation rather than an automatic trace, so it stays crisp at any size. Edit the emblem, then run `python3 logo/build_lockup.py` so the lockup picks up the same drawing.
 
+## Project structure
+
+```
+.
+├── index.html              # Homepage markup and scene layers
+├── styles.css              # Scene asset custom properties, layout, fonts, breakpoints
+├── values-lines.css        # Positions for the four values lines on the painted frame
+├── parallax.js             # Fine-pointer mouse parallax for the emblem
+├── background/             # Desktop/mobile scene paintings (webp masters + PNGs)
+├── logo/                   # Emblem SVG, PNG references, build_lockup.py, lockup exports
+├── ui/                     # Wordmark/contact exports, values masters, build_values_frame.py
+├── fonts/                  # Besley + Albert Sans WOFF2 subsets and OFL.txt
+├── scripts/build.py        # Copies the runtime allowlist to dist/ and validates refs
+├── check_scene.py          # Scene/asset/values/favicon/analytics checks
+├── docs/screenshot.png     # README screenshot
+├── CONTEXT.md              # Glossary and scene relationships
+├── favicon.svg / favicon.ico / apple-touch-icon.png
+├── .github/workflows/      # Azure Static Web Apps build + deploy workflow
+└── LICENSE
+```
+
+The scene-asset map is the custom properties at the top of `styles.css`: background desktop/mobile, emblem, and values frame. `CONTEXT.md` (see [CONTEXT.md](CONTEXT.md)) documents the same vocabulary.
+
 ## Analytics
+
 The homepage loads Rybbit with `defer`, so the cabin still paints first.
 
 ```html
@@ -58,7 +126,23 @@ The homepage loads Rybbit with `defer`, so the cabin still paints first.
 
 Run `python3 scripts/build.py` to create the ignored `dist/` directory. The script copies only the homepage, its local scripts and styles, fonts, icons, and the scene assets actually referenced by the page. It also checks that every local HTML and CSS reference exists in the output. Source masters, documentation, and asset-generation scripts stay in the repository but are not deployed.
 
-The Azure Static Web Apps workflow runs this script and uploads `dist/` with `skip_app_build: true`. When adding a runtime file, add it to `FILES` in `scripts/build.py` as well as referencing it from the page.
+The Azure Static Web Apps workflow in [`.github/workflows/azure-static-web-apps-purple-tree-0b88fb01e.yml`](.github/workflows/azure-static-web-apps-purple-tree-0b88fb01e.yml) runs this script and uploads `dist/` with `skip_app_build: true` on pushes to `main` and pull requests. When adding a runtime file, add it to `FILES` in `scripts/build.py` as well as referencing it from the page.
 
-## Check
+## Checks
+
 `python3 check_scene.py` checks the scene-asset map, the values lines, the single placement breakpoint, the Rybbit script, the favicon files, and that the lockup still carries the emblem's paths.
+
+There is no automated test suite beyond this script, and no `package.json`. Run `python3 check_scene.py` and `python3 scripts/build.py` before pushing; the workflow does not run `check_scene.py` itself, so run it locally.
+
+## Troubleshooting and limitations
+
+- **A runtime file is missing after deploy**: add it to `FILES` in `scripts/build.py`; the build only copies that allowlist.
+- **`check_scene.py` fails on a retired filename**: the stylesheet must name only `logo/mark-desktop.svg`, the two `background/hero-*` files, and `ui/values-sign-frame.webp` in its scene asset map.
+- **Emblem or lockup looks stale**: edit `logo/mark-desktop.svg`, then run `python3 logo/build_lockup.py` to regenerate `logo/full-lockup.svg`.
+- **Parallax does not move**: it only runs for mouse (`pointerType === "mouse"`) on fine-pointer devices and turns off when `prefers-reduced-motion` is set.
+- **Analytics request in production**: the page always loads the Rybbit snippet; remove it if you fork the page and do not want that request.
+- **Python build scripts**: the deploy workflow runs them with the runner's `python3`; no third-party Python packages are required for `build.py` or `check_scene.py`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
