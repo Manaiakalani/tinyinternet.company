@@ -54,5 +54,11 @@ The homepage loads Rybbit with `defer`, so the cabin still paints first.
 ></script>
 ```
 
+## Build and deploy
+
+Run `python3 scripts/build.py` to create the ignored `dist/` directory. The script copies only the homepage, its local scripts and styles, fonts, icons, and the scene assets actually referenced by the page. It also checks that every local HTML and CSS reference exists in the output. Source masters, documentation, and asset-generation scripts stay in the repository but are not deployed.
+
+The Azure Static Web Apps workflow runs this script and uploads `dist/` with `skip_app_build: true`. When adding a runtime file, add it to `FILES` in `scripts/build.py` as well as referencing it from the page.
+
 ## Check
 `python3 check_scene.py` checks the scene-asset map, the values lines, the single placement breakpoint, the Rybbit script, the favicon files, and that the lockup still carries the emblem's paths.
