@@ -3,10 +3,12 @@
   <h1>tinyinternet.company: one-page asset pack</h1>
   <p><strong>Build-ready split of the current twilight cabin design.</strong></p>
   <p>
+    <a href="https://tinyinternet.company"><img src="https://img.shields.io/badge/live-tinyinternet.company-0c1731" alt="Live site" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0c1731" alt="License: MIT" /></a>
     <img src="https://img.shields.io/badge/stack-HTML%20%2B%20CSS%20%2B%20vanilla%20JS-3f8f7a" alt="Static HTML, CSS, and vanilla JavaScript" />
   </p>
   <p>
+    <a href="https://tinyinternet.company">Live site</a> &middot;
     <a href="#quick-start">Quick start</a> &middot;
     <a href="#features">Features</a> &middot;
     <a href="#assets">Assets</a> &middot;
@@ -17,7 +19,7 @@
   <img src="docs/screenshot.png" alt="tiny internet company, the twilight cabin homepage" width="800" />
 </div>
 
-A single-page homepage for tiny internet company: a painted twilight cabin scene with an emblem, centered wordmark and tagline, an email contact pill, and a values sign whose four lines are real HTML text. The scene is split into reusable source assets so it can be repainted or repositioned without flattening the whole page into one image.
+A single-page homepage for **[tinyinternet.company](https://tinyinternet.company)**: a painted twilight cabin scene with an emblem, centered wordmark and tagline, an email contact pill, and a values sign whose four lines are real HTML text. The scene is split into reusable source assets so it can be repainted or repositioned without flattening the whole page into one image.
 
 Open `index.html`. That is the homepage.
 
@@ -29,6 +31,7 @@ Open `index.html`. That is the homepage.
 - **Subtle parallax**: `parallax.js` moves the emblem with the mouse on fine-pointer devices and disables itself for `prefers-reduced-motion`.
 - **Accessible markup**: semantic `main`/`section` landmarks, a visually hidden values heading, a labelled home link, and an `aria-hidden` decorative contact icon.
 - **Deferred analytics**: the Rybbit script loads with `defer`, so the cabin paints first.
+- **SEO and sharing metadata**: canonical URL, Open Graph and Twitter cards with a 1200×630 `og-image.jpg`, JSON-LD `Organization` and `WebSite` schema, plus `robots.txt` and `sitemap.xml`.
 - **Explicit deploy allowlist**: `scripts/build.py` copies only runtime files to `dist/` and fails if an HTML/CSS local reference is missing.
 
 ## Quick start
@@ -69,6 +72,7 @@ python3 scripts/build.py
 - `favicon.svg`: transparent square emblem for browsers that draw SVG icons.
 - `favicon.ico`: the same emblem as a bitmap. Safari on macOS uses this for the tab.
 - `apple-touch-icon.png`: the emblem on `#0c1731`, for Safari bookmarks and the home screen.
+- `og-image.jpg`: 1200×630 social sharing card, centre-cropped from the desktop painting.
 
 ## Recommended implementation
 
@@ -105,6 +109,9 @@ The transparent PNG is the painterly image-model reference. The SVG is a clean w
 ├── docs/screenshot.png     # README screenshot
 ├── CONTEXT.md              # Glossary and scene relationships
 ├── favicon.svg / favicon.ico / apple-touch-icon.png
+├── og-image.jpg            # 1200x630 Open Graph / Twitter card image
+├── robots.txt              # Crawler rules and sitemap pointer
+├── sitemap.xml             # Single-URL sitemap for the homepage
 ├── .github/workflows/      # Azure Static Web Apps build + deploy workflow
 └── LICENSE
 ```
@@ -130,7 +137,7 @@ The Azure Static Web Apps workflow in [`.github/workflows/azure-static-web-apps-
 
 ## Checks
 
-`python3 check_scene.py` checks the scene-asset map, the values lines, the single placement breakpoint, the Rybbit script, the favicon files, and that the lockup still carries the emblem's paths.
+`python3 check_scene.py` checks the scene-asset map, the values lines, the single placement breakpoint, the Rybbit script, the favicon files, the SEO metadata (canonical, Open Graph/Twitter, JSON-LD, `og-image.jpg` dimensions, `robots.txt`, `sitemap.xml`), and that the lockup still carries the emblem's paths.
 
 There is no automated test suite beyond this script, and no `package.json`. Run `python3 check_scene.py` and `python3 scripts/build.py` before pushing; the workflow does not run `check_scene.py` itself, so run it locally.
 

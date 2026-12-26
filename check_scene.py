@@ -157,6 +157,36 @@ def main() -> None:
     if master != (2460, 2556):
         fail(f"painted master is {master}")
     webp_size(ROOT / "ui" / "values-sign-frame.webp")
+
+    if '<link rel="canonical" href="https://tinyinternet.company/" />' not in html:
+        fail("homepage is missing its canonical link")
+    for tag in ('property="og:image"', 'name="twitter:card"', 'application/ld+json'):
+        if tag not in html:
+            fail(f"homepage is missing {tag}")
+    if 'content="https://tinyinternet.company/og-image.jpg"' not in html:
+        fail("og image does not point at the deployed og-image.jpg")
+    og = None
+    og_data = (ROOT / "og-image.jpg").read_bytes()
+    if og_data[:2] != b"\xff\xd8":
+        fail("og-image.jpg is not a JPEG")
+    # Walk JPEG segments to the start-of-frame marker for the real dimensions.
+    offset = 2
+    while offset < len(og_data):
+        if og_data[offset] != 0xFF:
+            fail("og-image.jpg has a malformed segment")
+        marker = og_data[offset + 1]
+        length = struct.unpack_from(">H", og_data, offset + 2)[0]
+        if marker in (0xC0, 0xC1, 0xC2, 0xC3):
+            og = struct.unpack_from(">HH", og_data, offset + 5)
+            break
+        offset += 2 + length
+    if og != (630, 1200):  # JPEG stores height then width
+        fail(f"og image is {og}, expected 630x1200 (height, width)")
+    robots = (ROOT / "robots.txt").read_text()
+    if "Sitemap: https://tinyinternet.company/sitemap.xml" not in robots:
+        fail("robots.txt does not reference the sitemap")
+    if "<loc>https://tinyinternet.company/</loc>" not in (ROOT / "sitemap.xml").read_text():
+        fail("sitemap.xml does not list the homepage")
     print("ok")
 
 
